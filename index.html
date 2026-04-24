@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Erklärvideo mit PowerPoint – Die ultimative Anleitung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:       #1A6FA3;
+    --blue-dark:  #124f78;
+    --blue-light: #D6EAF8;
+    --gold:       #F0A500;
+    --gold-light: #FEF9E7;
+    --green:      #2E8B57;
+    --green-light:#D5F5E3;
+    --red:        #C0392B;
+    --red-light:  #FDEDEC;
+    --gray:       #F4F6F8;
+    --dark:       #1C2833;
+    --text:       #2c3e50;
+    --white:      #ffffff;
+    --shadow:     0 4px 24px rgba(26,111,163,0.10);
+    --radius:     14px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: #f0f4f8;
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── PROGRESS BAR ─────────────────────────────────────────── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+    background: linear-gradient(90deg, var(--blue), var(--gold));
+    z-index: 1000; transition: width 0.1s;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* ── NAV ──────────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 4px; left: 0; right: 0; z-index: 999;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--blue-light);
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 2px 16px rgba(26,111,163,0.08);
+  }
+  nav .nav-logo {
+    font-family: 'Nunito', sans-serif; font-weight: 900;
+    font-size: 1.1rem; color: var(--blue); white-space: nowrap;
+    display: flex; align-items: center; gap: 6px;
+  }
+  nav .nav-links {
+    display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto;
+  }
+  nav .nav-links a {
+    font-size: 0.78rem; font-weight: 700; color: var(--blue);
+    text-decoration: none; padding: 5px 10px; border-radius: 20px;
+    transition: all 0.2s; border: 2px solid transparent;
+    white-space: nowrap;
+  }
+  nav .nav-links a:hover,
+  nav .nav-links a.active {
+    background: var(--blue); color: #fff;
+    border-color: var(--blue);
+  }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d3f5e 0%, #1A6FA3 50%, #2980b9 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 100px 24px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(240,165,0,0.2); border: 2px solid var(--gold);
+    color: var(--gold); font-size: 0.85rem; font-weight: 700;
+    padding: 6px 18px; border-radius: 20px; margin-bottom: 24px;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    animation: fadeInDown 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Nunito', sans-serif; font-weight: 900;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    color: #fff; line-height: 1.15; margin-bottom: 12px;
+    animation: fadeInDown 0.7s ease 0.1s both;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p.subtitle {
+    font-size: 1.15rem; color: rgba(255,255,255,0.82);
+    max-width: 560px; margin: 0 auto 36px; font-weight: 500;
+    animation: fadeInDown 0.7s ease 0.2s both;
+  }
+  .hero-steps {
+    display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    animation: fadeInDown 0.7s ease 0.35s both;
+  }
+  .hero-step {
+    background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 40px; padding: 8px 18px;
+    color: #fff; font-size: 0.82rem; font-weight: 700;
+    display: flex; align-items: center; gap: 6px;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .hero-step:hover { background: rgba(255,255,255,0.25); transform: translateY(-2px); }
+  .hero-scroll {
+    margin-top: 48px; animation: bounce 2s infinite;
+    color: rgba(255,255,255,0.5); font-size: 1.4rem;
+    animation: fadeInDown 1s ease 0.5s both, bounce 2s 1.5s infinite;
+  }
+  .floating-icon {
+    position: absolute; font-size: 2.5rem; opacity: 0.07;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* ── MAIN CONTAINER ───────────────────────────────────────── */
+  main {
+    max-width: 860px; margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  /* ── SECTION ──────────────────────────────────────────────── */
+  .section {
+    background: var(--white); border-radius: 20px;
+    box-shadow: var(--shadow); margin-bottom: 36px;
+    overflow: hidden;
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .section.visible { opacity: 1; transform: none; }
+
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 24px 28px 20px;
+    border-bottom: 2px solid var(--blue-light);
+    background: linear-gradient(95deg, #f8fbff, #eaf3fb);
+  }
+  .section-num {
+    width: 46px; height: 46px; border-radius: 50%;
+    background: var(--blue); color: #fff;
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: 0 4px 12px rgba(26,111,163,0.3);
+  }
+  .section-title {
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 1.3rem; color: var(--blue-dark);
+  }
+  .section-body { padding: 24px 28px; }
+
+  /* ── INFO BOXES ───────────────────────────────────────────── */
+  .info-box {
+    border-radius: var(--radius); padding: 16px 20px;
+    margin: 16px 0; border-left: 5px solid;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .info-box .icon { font-size: 1.4rem; flex-shrink: 0; margin-top: 2px; }
+  .info-box .content {}
+  .info-box .content strong { display: block; font-size: 0.95rem; margin-bottom: 4px; }
+  .info-box .content p { font-size: 0.9rem; line-height: 1.6; }
+  .info-box.blue  { background: var(--blue-light);  border-color: var(--blue); }
+  .info-box.yellow{ background: var(--gold-light);  border-color: var(--gold); }
+  .info-box.green { background: var(--green-light); border-color: var(--green); }
+  .info-box.red   { background: var(--red-light);   border-color: var(--red); }
+  .info-box.blue .content strong  { color: var(--blue); }
+  .info-box.yellow .content strong{ color: #b07a00; }
+  .info-box.green .content strong { color: var(--green); }
+  .info-box.red .content strong   { color: var(--red); }
+
+  /* ── PROFI TABLE ──────────────────────────────────────────── */
+  .profi-table { width: 100%; border-collapse: collapse; margin: 16px 0; border-radius: 12px; overflow: hidden; }
+  .profi-table thead tr { background: var(--blue); }
+  .profi-table thead th { padding: 12px 16px; color: #fff; font-size: 0.9rem; font-weight: 700; text-align: left; }
+  .profi-table tbody tr:nth-child(odd)  { background: var(--blue-light); }
+  .profi-table tbody tr:nth-child(even) { background: #fff; }
+  .profi-table tbody td { padding: 12px 16px; font-size: 0.88rem; vertical-align: top; }
+  .profi-table tbody td:first-child { font-weight: 700; color: var(--blue-dark); width: 42%; }
+  .profi-table tbody tr { transition: background 0.15s; }
+  .profi-table tbody tr:hover { background: #c5ddf0 !important; }
+
+  /* ── ROLLEN CARDS ─────────────────────────────────────────── */
+  .rollen-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 16px 0; }
+  .rolle-card {
+    border-radius: var(--radius); padding: 18px;
+    border-left: 5px solid; transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .rolle-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+  .rolle-card.blue  { background: var(--blue-light);  border-color: var(--blue); }
+  .rolle-card.gold  { background: var(--gold-light);  border-color: var(--gold); }
+  .rolle-card.green { background: var(--green-light); border-color: var(--green); }
+  .rolle-card .rolle-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .rolle-card .rolle-title { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; }
+  .rolle-card.blue .rolle-title  { color: var(--blue); }
+  .rolle-card.gold .rolle-title  { color: #b07a00; }
+  .rolle-card.green .rolle-title { color: var(--green); }
+  .rolle-card .rolle-sub { font-size: 0.78rem; font-weight: 600; color: #666; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .rolle-card .rolle-desc { font-size: 0.86rem; line-height: 1.6; color: var(--text); }
+
+  /* ── STORYBOARD STEPS ─────────────────────────────────────── */
+  .steps-list { list-style: none; margin: 14px 0; }
+  .steps-list li {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--blue-light);
+  }
+  .steps-list li:last-child { border-bottom: none; }
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+    background: var(--blue); color: #fff;
+    font-weight: 800; font-size: 0.9rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(26,111,163,0.25);
+  }
+  .step-text { font-size: 0.9rem; line-height: 1.6; padding-top: 5px; }
+  .step-text strong { color: var(--blue-dark); }
+
+  /* ── PPTX TRICKS (2-col) ──────────────────────────────────── */
+  .tricks-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0; }
+  @media (max-width: 580px) { .tricks-grid { grid-template-columns: 1fr; } }
+  .trick-card {
+    border-radius: var(--radius); padding: 18px;
+    border-top: 4px solid;
+  }
+  .trick-card.blue  { background: var(--blue-light);  border-color: var(--blue); }
+  .trick-card.green { background: var(--green-light); border-color: var(--green); }
+  .trick-card h4 {
+    font-family: 'Nunito', sans-serif; font-weight: 800;
+    font-size: 0.95rem; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .trick-card.blue  h4 { color: var(--blue); }
+  .trick-card.green h4 { color: var(--green); }
+  .trick-steps { list-style: none; }
+  .trick-steps li {
+    display: flex; gap: 8px; align-items: flex-start;
+    padding: 5px 0; font-size: 0.84rem; line-height: 1.5;
+  }
+  .trick-steps .n {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    background: var(--gold); color: #fff; font-weight: 800;
+    font-size: 0.72rem; display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+
+  /* ── AUFNAHME STEPS ───────────────────────────────────────── */
+  .aufnahme-steps { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+  .aufnahme-step {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--blue-light); border-radius: 10px; padding: 14px 16px;
+    border-left: 4px solid var(--blue); transition: transform 0.2s;
+  }
+  .aufnahme-step:hover { transform: translateX(4px); }
+  .aufnahme-step .num {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    background: var(--blue); color: #fff;
+    font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .aufnahme-step .text { font-size: 0.9rem; line-height: 1.5; }
+  .aufnahme-step .text strong { color: var(--blue-dark); }
+
+  /* ── TIPS GRID ────────────────────────────────────────────── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 16px 0; }
+  .tip-card {
+    background: var(--gray); border-radius: var(--radius);
+    padding: 16px; text-align: center; transition: transform 0.2s;
+  }
+  .tip-card:hover { transform: translateY(-3px); }
+  .tip-card .tip-icon { font-size: 2rem; margin-bottom: 8px; }
+  .tip-card .tip-title { font-weight: 800; font-size: 0.9rem; color: var(--blue-dark); margin-bottom: 4px; }
+  .tip-card .tip-text { font-size: 0.82rem; color: #555; line-height: 1.5; }
+
+  /* ── CHECKLISTE ───────────────────────────────────────────── */
+  .checklist { list-style: none; margin: 16px 0; }
+  .checklist-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px; border-radius: 10px;
+    margin-bottom: 8px; cursor: pointer;
+    border: 2px solid var(--green-light); background: #fff;
+    transition: all 0.25s;
+  }
+  .checklist-item:hover { border-color: var(--green); background: var(--green-light); }
+  .checklist-item.checked { background: var(--green-light); border-color: var(--green); }
+  .checklist-item.checked .check-box { background: var(--green); border-color: var(--green); }
+  .checklist-item.checked .check-box::after { opacity: 1; }
+  .check-box {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    border: 2.5px solid #ccc; background: #fff; position: relative;
+    transition: all 0.2s;
+  }
+  .check-box::after {
+    content: '✓'; position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 900; font-size: 1rem; opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .checklist-item .check-label { flex: 1; }
+  .checklist-item .check-label strong { font-size: 0.92rem; color: var(--blue-dark); display: block; }
+  .checklist-item .check-label span  { font-size: 0.83rem; color: #555; }
+  .checklist-progress {
+    background: var(--gray); border-radius: 20px; height: 10px;
+    overflow: hidden; margin: 16px 0 4px;
+  }
+  .checklist-progress-bar {
+    height: 100%; background: linear-gradient(90deg, var(--green), #52be80);
+    border-radius: 20px; transition: width 0.4s ease;
+  }
+  .checklist-status { font-size: 0.85rem; color: var(--green); font-weight: 700; text-align: right; }
+
+  /* ── STORYBOARD HINT ──────────────────────────────────────── */
+  .storyboard-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0;
+  }
+  @media (max-width: 540px) { .storyboard-grid { grid-template-columns: 1fr; } }
+  .storyboard-card {
+    border-radius: var(--radius); padding: 16px;
+    text-align: center;
+  }
+  .storyboard-card.left  { background: var(--blue-light);  border: 2px dashed var(--blue); }
+  .storyboard-card.right { background: var(--gold-light);  border: 2px dashed var(--gold); }
+  .storyboard-card .sb-icon { font-size: 2rem; margin-bottom: 8px; }
+  .storyboard-card h4 { font-weight: 800; font-size: 0.95rem; margin-bottom: 4px; }
+  .storyboard-card.left  h4 { color: var(--blue); }
+  .storyboard-card.right h4 { color: #b07a00; }
+  .storyboard-card p { font-size: 0.84rem; color: #555; line-height: 1.5; }
+
+  /* ── ABSCHLUSS BANNER ─────────────────────────────────────── */
+  .abschluss {
+    background: linear-gradient(135deg, var(--blue), #2980b9);
+    border-radius: 20px; padding: 36px 28px;
+    text-align: center; color: #fff;
+    box-shadow: 0 8px 32px rgba(26,111,163,0.25);
+    margin-bottom: 36px;
+  }
+  .abschluss .big-emoji { font-size: 3rem; margin-bottom: 12px; }
+  .abschluss h2 {
+    font-family: 'Nunito', sans-serif; font-weight: 900;
+    font-size: 1.5rem; margin-bottom: 10px; color: var(--gold);
+  }
+  .abschluss p { font-size: 1rem; opacity: 0.9; max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+  /* ── PDF PRINT BUTTON ─────────────────────────────────────── */
+  .print-btn-wrap {
+    text-align: center; padding: 20px 0 40px;
+  }
+  .print-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue); color: #fff; border: none;
+    padding: 12px 28px; border-radius: 30px; font-size: 0.95rem;
+    font-weight: 700; font-family: 'Quicksand', sans-serif;
+    cursor: pointer; box-shadow: 0 4px 16px rgba(26,111,163,0.25);
+    transition: all 0.2s;
+  }
+  .print-btn:hover { background: var(--blue-dark); transform: translateY(-2px); }
+
+  /* ── BULLET LIST ──────────────────────────────────────────── */
+  .bullet-list { list-style: none; margin: 10px 0; }
+  .bullet-list li {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 6px 0; font-size: 0.9rem; line-height: 1.6;
+  }
+  .bullet-list li::before {
+    content: '▸'; color: var(--blue); font-size: 0.8rem;
+    flex-shrink: 0; margin-top: 3px; font-weight: 900;
+  }
+
+  /* ── ANIMATIONS ───────────────────────────────────────────── */
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(8px); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%       { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  /* ── PRINT STYLES ─────────────────────────────────────────── */
+  @media print {
+    nav, #progress-bar, .print-btn-wrap, .hero-steps, .hero-scroll { display: none !important; }
+    .hero { min-height: auto; padding: 20px; page-break-after: always; }
+    main { padding: 10px; }
+    .section { box-shadow: none; border: 1px solid #ccc; opacity: 1 !important; transform: none !important; }
+    body { background: white; }
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────── */
+  @media (max-width: 600px) {
+    nav .nav-links { display: none; }
+    .section-body { padding: 16px; }
+    .section-header { padding: 16px; }
+    main { padding: 20px 12px; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">🎬 Erklärvideo</div>
+  <div class="nav-links">
+    <a href="#s1">Was ist gut?</a>
+    <a href="#s2">Vorbereitung</a>
+    <a href="#s3">PowerPoint</a>
+    <a href="#s4">Aufnahme</a>
+    <a href="#s5">Speichern</a>
+    <a href="#s6">Checkliste</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="floating-icon" style="top:15%;left:8%;animation-delay:0s">🎬</span>
+  <span class="floating-icon" style="top:20%;right:10%;animation-delay:1.5s">⭐</span>
+  <span class="floating-icon" style="bottom:25%;left:5%;animation-delay:0.8s">🎙</span>
+  <span class="floating-icon" style="bottom:20%;right:7%;animation-delay:2s">💡</span>
+
+  <div class="hero-badge">🎓 Die ultimative Anleitung</div>
+  <h1>Dein eigenes<br><span>Erklärvideo</span><br>mit PowerPoint</h1>
+  <p class="subtitle">Willkommen in deiner neuen Film-Werkstatt! Schritt für Schritt wirst du zum Video-Profi.</p>
+  <div class="hero-steps">
+    <a href="#s1" class="hero-step">① Was ist gut?</a>
+    <a href="#s2" class="hero-step">② Vorbereitung</a>
+    <a href="#s3" class="hero-step">③ PowerPoint</a>
+    <a href="#s4" class="hero-step">④ Aufnahme</a>
+    <a href="#s5" class="hero-step">⑤ Speichern</a>
+    <a href="#s6" class="hero-step">⑥ Checkliste</a>
+  </div>
+  <div class="hero-scroll">↓</div>
+</section>
+
+<main>
+
+  <!-- SECTION 1 -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Was ist eigentlich ein «gutes» Erklärvideo?</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:0.93rem;margin-bottom:16px;line-height:1.7">
+        Ein Video ist dann richtig klasse, wenn deine Zuschauer danach ein <strong>«Aha-Erlebnis»</strong> haben und genau verstehen, worum es geht. Damit dir das gelingt, schau dir diese Profi-Regeln an:
+      </p>
+
+      <table class="profi-table">
+        <thead>
+          <tr>
+            <th>Das muss rein</th>
+            <th>Vorteil für den Zuschauer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>⏱ Kurze Dauer (2–5 Minuten)</td><td>Keiner gähnt: Die Zuschauer bleiben bis zum Ende konzentriert.</td></tr>
+          <tr><td>🗣 Einfache Sprache</td><td>Jeder versteht dich sofort – keine komplizierten Fachwörter!</td></tr>
+          <tr><td>🧵 Roter Faden</td><td>Ein spannender Anfang und eine kurze Zusammenfassung am Ende helfen beim Merken.</td></tr>
+          <tr><td>📷 Klare Bilder &amp; Ton</td><td>Man kann alles gut sehen und deine Stimme deutlich hören.</td></tr>
+          <tr><td>✨ Kreative Ideen</td><td>Kleine Überraschungen oder tolle Effekte machen Spaß beim Zuschauen.</td></tr>
+        </tbody>
+      </table>
+
+      <div class="info-box yellow">
+        <div class="icon">💡</div>
+        <div class="content">
+          <strong>Der «So-was-Effekt»: Warum ist ein kurzes Video besser als ein langes Buch?</strong>
+          <p>Stell dir vor, du sollst 20 Seiten lesen, um zu verstehen, wie eine Raupe zum Schmetterling wird. Das dauert ewig! In einem 2-Minuten-Video siehst du die Verwandlung direkt. Wir Menschen lernen am besten durch Sehen und Nachahmen – das ist der «So-was-Effekt»!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">Die Vorbereitung: Dein Fahrplan zum Erfolg</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:0.93rem;margin-bottom:20px;line-height:1.7">Bevor du den Computer einschaltest, musst du wissen, wo die Reise hingeht. Die Vorbereitung klappt am besten in drei Schritten:</p>
+
+      <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--blue);margin-bottom:10px">Schritt 1: Die Zielgruppen-Fragen – Wer guckt zu?</h3>
+      <p style="font-size:0.9rem;margin-bottom:10px">Checke diese Punkte, damit dein Video genau ankommt:</p>
+      <ul class="bullet-list">
+        <li>Wie alt sind meine Zuschauer? (5-Jährige brauchen andere Worte als 15-Jährige.)</li>
+        <li>Was wissen sie schon über das Thema?</li>
+        <li>Gucken sie das Video auf einem kleinen Handy oder einem großen Computer-Bildschirm?</li>
+      </ul>
+
+      <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--blue);margin:20px 0 10px">Schritt 2: Die Rollenverteilung – Im Team macht es am meisten Spaß!</h3>
+      <div class="rollen-grid">
+        <div class="rolle-card blue">
+          <div class="rolle-icon">🎤</div>
+          <div class="rolle-title">Moderator</div>
+          <div class="rolle-sub">Stimme &amp; Gesicht</div>
+          <div class="rolle-desc">Du sprichst den Text ein. Achte darauf, dass du deutlich und freundlich sprichst.</div>
+        </div>
+        <div class="rolle-card gold">
+          <div class="rolle-icon">💻</div>
+          <div class="rolle-title">Technik-Chef</div>
+          <div class="rolle-sub">Aufnahme-Profi</div>
+          <div class="rolle-desc">Du bedienst PowerPoint, kümmerst dich um das Mikrofon und die Aufnahme.</div>
+        </div>
+        <div class="rolle-card green">
+          <div class="rolle-icon">🎨</div>
+          <div class="rolle-title">Zeichner</div>
+          <div class="rolle-sub">Design-Experte</div>
+          <div class="rolle-desc">Du gestaltest die Folien, suchst Bilder aus und baust die Animationen ein.</div>
+        </div>
+      </div>
+
+      <div class="info-box green">
+        <div class="icon">✏️</div>
+        <div class="content">
+          <strong>Profi-Tipp: Erzähle eine Geschichte!</strong>
+          <p>Statt nur Fakten aufzuzählen, lass zum Beispiel einen kleinen Wassertropfen von seiner Reise durch die Wolken erzählen. Das macht dein Video lebendig!</p>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--blue);margin:20px 0 10px">Schritt 3: Das Storyboard – Dein Drehbuch</h3>
+      <p style="font-size:0.9rem;margin-bottom:12px">Nimm dir ein Blatt Papier und teile es in der Mitte:</p>
+      <div class="storyboard-grid">
+        <div class="storyboard-card left">
+          <div class="sb-icon">🖼</div>
+          <h4>Links – Das Bild</h4>
+          <p>Zeichne ein kleines Kästchen und male grob hinein, was auf der Folie passieren soll. Z. B. «Wassertropfen fällt aus Wolke».</p>
+        </div>
+        <div class="storyboard-card right">
+          <div class="sb-icon">🗒</div>
+          <h4>Rechts – Der Text</h4>
+          <p>Schreibe daneben genau auf, was der Moderator in diesem Moment sagt.</p>
+        </div>
+      </div>
+      <p style="font-size:0.88rem;color:var(--blue);font-style:italic;margin-top:10px;font-weight:600">
+        Mit diesem Plan im Gepäck kannst du nun direkt in PowerPoint zaubern. ✨
+      </p>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">PowerPoint-Tricks: So werden deine Folien lebendig</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:0.93rem;margin-bottom:16px;line-height:1.7">PowerPoint hat zwei Geheimnisse, mit denen dein Video aussieht wie aus einem echten Filmstudio:</p>
+
+      <div class="tricks-grid">
+        <div class="trick-card blue">
+          <h4>🔮 Geheimnis 1: Der Morph-Effekt</h4>
+          <ol class="trick-steps">
+            <li><span class="n">1</span> Erstelle eine Folie mit einem Bild (z. B. ein Auto links).</li>
+            <li><span class="n">2</span> Klicke rechts auf die Folie → «Folie duplizieren».</li>
+            <li><span class="n">3</span> Verschiebe das Auto auf der zweiten Folie nach rechts.</li>
+            <li><span class="n">4</span> Gehe auf «Übergänge» → «Morph».</li>
+            <li><span class="n">5</span> Das Auto fährt jetzt wie von Geisterhand! 🚗✨</li>
+          </ol>
+        </div>
+        <div class="trick-card green">
+          <h4>🔑 Geheimnis 2: Der Geheimcode !!</h4>
+          <ol class="trick-steps">
+            <li><span class="n">1</span> Öffne: Start → Anordnen → Auswahlbereich.</li>
+            <li><span class="n">2</span> Benenne zusammengehörige Bilder auf beiden Folien exakt gleich.</li>
+            <li><span class="n">3</span> Setze zwei Ausrufezeichen voran, z. B. <strong>!!Wetter</strong>.</li>
+            <li><span class="n">4</span> Mit Morph-Effekt verwandelt sich ein Bild flüssig ins andere.</li>
+            <li><span class="n">5</span> Beispiel: Sonne 🌞 auf Folie 1 wird zu Mond 🌙 auf Folie 2!</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="info-box red">
+        <div class="icon">⚠️</div>
+        <div class="content">
+          <strong>Denk daran:</strong>
+          <p>Die schönste Folie bringt nichts, wenn man die Erklärung dazu nicht hört. Achte immer auf einen guten, klaren Ton!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">Aufnahme: Licht, Kamera, Action!</div>
+    </div>
+    <div class="section-body">
+      <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--blue);margin-bottom:12px">Die Bildschirmaufzeichnung – Schritt für Schritt:</h3>
+      <div class="aufnahme-steps">
+        <div class="aufnahme-step">
+          <div class="num">1</div>
+          <div class="text">Gehe in PowerPoint auf den Reiter <strong>«Einfügen»</strong>.</div>
+        </div>
+        <div class="aufnahme-step">
+          <div class="num">2</div>
+          <div class="text">Klicke ganz rechts auf <strong>«Bildschirmaufzeichnung»</strong>.</div>
+        </div>
+        <div class="aufnahme-step">
+          <div class="num">3</div>
+          <div class="text">Klicke auf <strong>«Bereich auswählen»</strong> und ziehe mit der Maus einen Rahmen um deine Folien (die rote gestrichelte Linie zeigt dir, was im Video landet).</div>
+        </div>
+        <div class="aufnahme-step">
+          <div class="num">4</div>
+          <div class="text">Klicke auf den roten <strong>Aufnahmeknopf</strong>. Nach dem Countdown geht's los! 🎬</div>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Nunito',sans-serif;font-weight:800;color:var(--blue);margin:20px 0 12px">Tipps für super Ton und Bild:</h3>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <div class="tip-icon">🔇</div>
+          <div class="tip-title">Ruhe bitte</div>
+          <div class="tip-text">Such dir ein stilles Zimmer ohne bellende Hunde oder laute Geschwister.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">🎧</div>
+          <div class="tip-title">Headset nutzen</div>
+          <div class="tip-text">Das eingebaute Mikro klingt oft blechern. Mit einem Headset klingt deine Stimme wie im Radio.</div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-icon">💡</div>
+          <div class="tip-title">Licht von vorn</div>
+          <div class="tip-text">Setz dich so hin, dass das Licht dein Gesicht anstrahlt – nicht von hinten!</div>
+        </div>
+      </div>
+
+      <div class="info-box blue">
+        <div class="icon">🎬</div>
+        <div class="content">
+          <strong>Profi-Tipp für Fehler:</strong>
+          <p>Wenn du dich versprichst, gerate nicht in Panik! Stoppe die Aufnahme nicht. Atme kurz durch, mach eine kleine Pause und sag den Satz einfach noch einmal. Den kleinen Patzer schneiden wir später am Computer einfach weg.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">Der letzte Schliff: Speichern und Veröffentlichen</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:0.93rem;margin-bottom:14px;line-height:1.7">Damit dein Video auf jedem Handy und jedem Fernseher läuft, musst du es im richtigen Format speichern:</p>
+      <ul class="bullet-list">
+        <li>Gehe auf <strong>Datei → Speichern unter</strong>.</li>
+        <li>Wähle beim Dateityp unbedingt <strong>MPEG-4-Video (.mp4)</strong> aus – das Format, das alle Geräte verstehen.</li>
+      </ul>
+      <div class="info-box green" style="margin-top:16px">
+        <div class="icon">💾</div>
+        <div class="content">
+          <strong>Merke: Immer als .mp4 speichern!</strong>
+          <p>Das .mp4-Format funktioniert auf Handys, Tablets, Computern und Smart-TVs – also überall! 📱💻📺</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6 – INTERACTIVE CHECKLIST -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Die Profi-Checkliste: Dein Video-Check vor der Abgabe</div>
+    </div>
+    <div class="section-body">
+      <p style="font-size:0.93rem;margin-bottom:16px;line-height:1.7">Gehe diese Liste Punkt für Punkt durch. Klicke auf jeden Punkt um ihn abzuhaken!</p>
+
+      <div class="checklist-progress">
+        <div class="checklist-progress-bar" id="cl-bar" style="width:0%"></div>
+      </div>
+      <div class="checklist-status" id="cl-status">0 von 6 erledigt</div>
+
+      <ul class="checklist" id="checklist">
+        <li class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>⏱ Dauer</strong><span>Ist mein Video zwischen 2 und 5 Minuten lang?</span></div>
+        </li>
+        <li class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>🗣 Sprache</strong><span>Ist alles einfach erklärt – keine schweren Wörter?</span></div>
+        </li>
+        <li class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>🧭 Aufbau</strong><span>Gibt es einen spannenden Anfang und eine Zusammenfassung?</span></div>
+        </li>
+        <li class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>🎙 Qualität</strong><span>Ist das Bild scharf und die Stimme gut zu verstehen?</span></div>
+        </li>
+        <li class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>© Urheberrecht &amp; OER</strong><span>Sind alle Bilder erlaubt? Nutze OER-Bilder – frei wie ein Geschenk!</span></div>
+        </li>
+        <li class="checklist-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <div class="check-label"><strong>💾 Format</strong><span>Ist das Video als .mp4 gespeichert?</span></div>
+        </li>
+      </ul>
+
+      <div id="cl-done-msg" style="display:none">
+        <div class="info-box green">
+          <div class="icon">🎉</div>
+          <div class="content">
+            <strong>Perfekt! Dein Video ist fertig für die Abgabe!</strong>
+            <p>Alle Punkte sind erledigt – du bist jetzt offiziell ein Video-Profi! 🏆</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABSCHLUSS -->
+  <div class="abschluss section visible">
+    <div class="big-emoji">🎉</div>
+    <h2>Viel Spaß bei eurer Filmproduktion!</h2>
+    <p>Ich wünsche dir und deinem Team riesig viel Spaß bei eurer ersten eigenen Filmproduktion! Ihr werdet staunen, was ihr alles zaubern könnt!</p>
+  </div>
+
+  <!-- PDF BUTTON -->
+  <div class="print-btn-wrap">
+    <button class="print-btn" onclick="window.print()">
+      🖨️ Als PDF drucken (DIN A4)
+    </button>
+  </div>
+
+</main>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const doc = document.documentElement;
+    const pct = (doc.scrollTop / (doc.scrollHeight - doc.clientHeight)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+    // Active nav link
+    document.querySelectorAll('nav .nav-links a').forEach(a => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      if (rect.top <= 90 && rect.bottom > 90) a.classList.add('active');
+      else a.classList.remove('active');
+    });
+  });
+
+  // Intersection observer for section reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+  // Checklist
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+    updateChecklist();
+    // Save state
+    saveChecklist();
+  }
+  function updateChecklist() {
+    const items = document.querySelectorAll('.checklist-item');
+    const checked = document.querySelectorAll('.checklist-item.checked').length;
+    const total = items.length;
+    const pct = (checked / total) * 100;
+    document.getElementById('cl-bar').style.width = pct + '%';
+    document.getElementById('cl-status').textContent = `${checked} von ${total} erledigt`;
+    document.getElementById('cl-done-msg').style.display = checked === total ? 'block' : 'none';
+  }
+
+  // localStorage persistence
+  function saveChecklist() {
+    const states = Array.from(document.querySelectorAll('.checklist-item')).map(i => i.classList.contains('checked'));
+    localStorage.setItem('erklaervideo_checklist', JSON.stringify(states));
+  }
+  function loadChecklist() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('erklaervideo_checklist') || '[]');
+      document.querySelectorAll('.checklist-item').forEach((item, i) => {
+        if (saved[i]) item.classList.add('checked');
+      });
+      updateChecklist();
+    } catch(e) {}
+  }
+  window.addEventListener('DOMContentLoaded', loadChecklist);
+</script>
+</body>
+</html>
